@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מפת האקוסיסטם הכלכלי | אשכול בית הכרם הגלילי</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @custom-variant dark (&:where(.dark, .dark *));
+    /* colours taken from the cluster's logo */
+    @theme {
+      --font-sans: 'Segoe UI', 'Heebo', Arial, sans-serif;
+      /* Segoe UI has no Hebrew letters in weight 800 */ --font-weight-extrabold: 700;
+      --color-brand-50: #eef4f1; --color-brand-100: #d8e6df; --color-brand-200: #b3cdc0;
+      --color-brand-300: #86ad9b; --color-brand-500: #4a7563; --color-brand-600: #3e6050;
+      --color-brand-700: #334f42; --color-brand-800: #283e35; --color-brand-900: #17211d; --color-brand-950: #0f1613;
+      --color-sand-50: #f6f5f0; --color-sand-100: #f0eee6; --color-sand-200: #e3e0d5;
+      --color-ink: #1f2a25; --color-soft: #55625b;
+    }
+    @layer components {
+      .card { @apply rounded-2xl border border-sand-200 bg-white dark:border-brand-700 dark:bg-brand-900; }
+      .muted { @apply text-soft dark:text-brand-200; }
+      .btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2 font-semibold transition-colors; }
+      .btn-main { @apply bg-brand-600 text-white hover:bg-brand-700 dark:bg-brand-300 dark:text-brand-950 dark:hover:bg-brand-200; }
+      .btn-line { @apply border border-sand-200 bg-white text-ink hover:bg-sand-100 dark:border-brand-700 dark:bg-brand-900 dark:text-brand-50 dark:hover:bg-brand-800; }
+      .field { @apply min-h-11 w-full rounded-xl border border-sand-200 bg-white px-3 text-ink dark:border-brand-700 dark:bg-brand-950 dark:text-brand-50; }
+    }
+    :focus-visible { outline: 3px solid #c89337; outline-offset: 2px; }
+    #main:focus-visible { outline: none; }
+  </style>
+</head>
+<body class="bg-sand-50 font-sans text-ink dark:bg-brand-950 dark:text-brand-50">
+  <a href="#main" id="skip" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3 focus:text-ink">דילוג לתוכן</a>
+  <div class="flex min-h-screen flex-col">
+    <header id="header"></header>
+    <main id="main" tabindex="-1" class="mx-auto w-full max-w-7xl flex-1 px-4 py-6"></main>
+    <footer id="footer"></footer>
+  </div>
+  <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4"></div>
+
+  <!-- Plain scripts in dependency order, so the page also opens with a double click (no server needed) -->
+  <script>window.B2 = { views: {} };</script>
+  <script src="js/data/lookups.js"></script>
+  <script src="js/data/shapes.js"></script>
+  <script src="js/data/entities.js"></script>
+  <script src="js/utils/urlState.js"></script>
+  <script src="js/utils/query.js"></script>
+  <script src="js/ui/components.js"></script>
+  <script src="js/ui/header.js"></script>
+  <script src="js/ui/footer.js"></script>
+  <script src="js/filters/filterPanel.js"></script>
+  <script src="js/map/mapView.js"></script>
+  <script src="js/views/home.js"></script>
+  <script src="js/views/directory.js"></script>
+  <script src="js/views/map.js"></script>
+  <script src="js/views/organization.js"></script>
+  <script src="js/views/dashboard.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
